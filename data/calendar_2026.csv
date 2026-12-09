@@ -1,0 +1,24 @@
+round,race_name,circuit_id,circuit,locality,country,lat,lon,date,landmass
+1,Australian Grand Prix,albert_park,Albert Park Grand Prix Circuit,Melbourne,Australia,-37.8497,144.968,2026-03-08,Australia
+2,Chinese Grand Prix,shanghai,Shanghai International Circuit,Shanghai,China,31.3389,121.22,2026-03-15,Eurasia
+3,Japanese Grand Prix,suzuka,Suzuka Circuit,Suzuka,Japan,34.8431,136.541,2026-03-29,Japan
+4,Miami Grand Prix,miami,Miami International Autodrome,Miami,USA,25.9581,-80.2389,2026-05-03,NorthAmerica
+5,Canadian Grand Prix,villeneuve,Circuit Gilles Villeneuve,Montreal,Canada,45.5,-73.5228,2026-05-24,NorthAmerica
+6,Monaco Grand Prix,monaco,Circuit de Monaco,Monte Carlo,Monaco,43.7347,7.42056,2026-06-07,Eurasia
+7,Barcelona Grand Prix,catalunya,Circuit de Barcelona-Catalunya,Barcelona,Spain,41.57,2.26111,2026-06-14,Eurasia
+8,Austrian Grand Prix,red_bull_ring,Red Bull Ring,Spielberg,Austria,47.2197,14.7647,2026-06-28,Eurasia
+9,British Grand Prix,silverstone,Silverstone Circuit,Silverstone,UK,52.0786,-1.01694,2026-07-05,Eurasia
+10,Belgian Grand Prix,spa,Circuit de Spa-Francorchamps,Spa,Belgium,50.4372,5.97139,2026-07-19,Eurasia
+11,Hungarian Grand Prix,hungaroring,Hungaroring,Budapest,Hungary,47.5789,19.2486,2026-07-26,Eurasia
+12,Dutch Grand Prix,zandvoort,Circuit Park Zandvoort,Zandvoort,Netherlands,52.3888,4.54092,2026-08-23,Eurasia
+13,Italian Grand Prix,monza,Autodromo Nazionale di Monza,Monza,Italy,45.6156,9.28111,2026-09-06,Eurasia
+14,Spanish Grand Prix,madring,Madring,Madrid,Spain,40.46528,-3.61528,2026-09-13,Eurasia
+15,Azerbaijan Grand Prix,baku,Baku City Circuit,Baku,Azerbaijan,40.3725,49.8533,2026-09-26,Eurasia
+16,Bahrain Grand Prix in Malaysia,sepang,Sepang International Circuit,Kuala Lumpur,Malaysia,2.76083,101.738,2026-10-04,Eurasia
+17,Singapore Grand Prix,marina_bay,Marina Bay Street Circuit,Marina Bay,Singapore,1.2914,103.864,2026-10-11,Eurasia
+18,United States Grand Prix,americas,Circuit of the Americas,Austin,USA,30.1328,-97.6411,2026-10-25,NorthAmerica
+19,Mexico City Grand Prix,rodriguez,Autódromo Hermanos Rodríguez,Mexico City,Mexico,19.4042,-99.0907,2026-11-01,NorthAmerica
+20,Brazilian Grand Prix,interlagos,Autódromo José Carlos Pace,São Paulo,Brazil,-23.7036,-46.6997,2026-11-08,SouthAmerica
+21,Las Vegas Grand Prix,vegas,Las Vegas Strip Street Circuit,Las Vegas,USA,36.1147,-115.173,2026-11-22,NorthAmerica
+22,Qatar Grand Prix,losail,Lusail International Circuit,Lusail,Qatar,25.49,51.4542,2026-11-29,Eurasia
+23,Abu Dhabi Grand Prix,yas_marina,Yas Marina Circuit,Abu Dhabi,UAE,24.4672,54.6031,2026-12-06,Eurasia
