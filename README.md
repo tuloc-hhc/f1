@@ -160,20 +160,6 @@ Streamlit 網頁，上方可切換**貨物類型**，各分頁內容隨之更新
 
 側邊欄列出目前採用的參數與運費（唯讀）。
 
-## 資料來源
-
-- **2026 賽程與賽道座標**：Jolpica F1 API（Ergast 的後繼專案），存成 `data/calendar_2026.csv`
-  - 依實際舉辦的賽程：共 23 站；巴林站因戰爭改至馬來西亞雪邦賽道舉行（第 16 站）
-- **距離計算**：以經緯度計算大圓距離
-- **運費換算**：
-  - [Drewry World Container Index](https://www.drewry.co.uk/WCI)
-  - [C.H. Robinson – Ocean shipping pricing](https://www.chrobinson.com/en-us/shippers/freight-services/ocean/pricing/)
-  - [JRC Policy Brief（卡車每公里成本）](https://repositorio.comillas.edu/jspui/bitstream/11531/54600/1/jrc119412%20-%20Policy%20Brief.pdf)
-  - [CO3 – Road freight cost per km Europe](https://co3.io/news/road-freight-cost-per-km-europe)
-  - [DHL – Air freight market update](https://www.dhl.com/gb-en/home/global-forwarding/latest-news-and-webinars/air-freight-market-update.html)
-  - [Baltic Exchange – BAI Index](https://www.balticexchange.com/en/news-and-events/news/guest-column/2026/Air-freight-rates-reach-December-peak-then-fall-sharply-to-end-a-tumultuous-year.html)
-  - [DHL – Inside F1 logistics](https://www.dhl.com/global-en/delivered/global-trade/inside-f1-logistics.html)
-
 ## 技術棧
 
 | 類別 | 技術 | 用途 |
@@ -260,3 +246,17 @@ python -m venv .venv
 - 只有巴庫、奧地利、匈牙利設定了轉運港；其他內陸站（如墨西哥城、拉斯維加斯）的港口接駁視為包含在港口作業天數中。
 - 賽程最佳化只考慮距離，未納入氣候、合約、商業因素等實際排賽限制。
 - 未來可加入：碳排放估算（係數已預留在 `config.py`）、海運航線繞行係數、不同參數下的敏感度分析。
+
+## 資料來源
+
+- **2026 賽程與賽道座標**：Jolpica F1 API（Ergast 的後繼專案），存成 `data/calendar_2026.csv`
+  - 依實際舉辦的賽程：共 23 站；巴林站因戰爭改至馬來西亞雪邦賽道舉行（第 16 站）
+- **距離計算**：以經緯度計算大圓距離
+- **運費換算**：
+  - [Drewry World Container Index](https://www.drewry.co.uk/WCI)
+  - [C.H. Robinson – Ocean shipping pricing](https://www.chrobinson.com/en-us/shippers/freight-services/ocean/pricing/)
+  - [JRC Policy Brief（卡車每公里成本）](https://repositorio.comillas.edu/jspui/bitstream/11531/54600/1/jrc119412%20-%20Policy%20Brief.pdf)
+  - [CO3 – Road freight cost per km Europe](https://co3.io/news/road-freight-cost-per-km-europe)
+  - [DHL – Air freight market update](https://www.dhl.com/gb-en/home/global-forwarding/latest-news-and-webinars/air-freight-market-update.html)
+  - [Baltic Exchange – BAI Index](https://www.balticexchange.com/en/news-and-events/news/guest-column/2026/Air-freight-rates-reach-December-peak-then-fall-sharply-to-end-a-tumultuous-year.html)
+  - [DHL – Inside F1 logistics](https://www.dhl.com/global-en/delivered/global-trade/inside-f1-logistics.html)
