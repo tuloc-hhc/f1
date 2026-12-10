@@ -231,12 +231,6 @@ python -m venv .venv
 
 各模組也可單獨執行檢視結果：`src\distance.py`、`src\transport.py`、`src\optimize.py`。
 
-## 部署
-
-1. 將專案推上 GitHub（`.venv/` 已由 `.gitignore` 排除；`data/calendar_2026.csv` 必須一併上傳）。
-2. 到 [share.streamlit.io](https://share.streamlit.io) 以 GitHub 登入，選擇此 repo、分支 `main`、主檔案 `app.py`。
-3. 之後推送新的 commit 即自動重新部署。
-
 ## 限制與未來改進
 
 - F1 與車隊的實際運輸方式、貨量與成本並未完整公開，本專案以假設參數模擬。
