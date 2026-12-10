@@ -15,6 +15,12 @@ F1 每個賽季要在五大洲之間移動二十多站，車隊必須在比賽�
 2. 哪些轉場最緊繃，甚至在合理假設下來不及？
 3. 如果重新排列賽程順序，實際運送距離、空運比例和運費可以降低多少？
 
+## 小結
+- **運輸方式**：歐洲站之間以卡車為主；關鍵貨物有一半轉場要空運，基礎設施靠多套設備交替運送，空運只占約 14%
+- **最緊繃的轉場**：實際賽程都來得及，最緊的是拉斯維加斯 → 卡達，基礎設施只剩約 1.3 天餘裕
+- **重排賽程**：運送距離減少近 4 成，運費減少 4–6 成；但緊繃路段從 2 段增加到 5 段，成本和風險要取捨
+
+
 ## 關鍵指標（KPI）
 
 所有指標都依**貨物類型**（關鍵貨物／基礎設施）分開計算。
@@ -168,13 +174,23 @@ Streamlit 網頁，上方可切換**貨物類型**，各分頁內容隨之更新
   - [Baltic Exchange – BAI Index](https://www.balticexchange.com/en/news-and-events/news/guest-column/2026/Air-freight-rates-reach-December-peak-then-fall-sharply-to-end-a-tumultuous-year.html)
   - [DHL – Inside F1 logistics](https://www.dhl.com/global-en/delivered/global-trade/inside-f1-logistics.html)
 
-## 技術架構
+## 技術棧
 
-- **語言**：Python
-- **資料處理**：pandas
-- **視覺化**：Plotly（地圖、時間軸、長條圖）
-- **介面**：Streamlit
-- **部署**：Streamlit Community Cloud
+| 類別 | 技術 | 用途 |
+|---|---|---|
+| 語言 | Python | 全部 |
+| 資料處理 | pandas、NumPy | 賽程表、運輸計畫、KPI 彙總、距離矩陣 |
+| 演算法 | Haversine 公式 | 經緯度轉大圓距離 |
+| | 最近鄰居法 + 2-opt | 賽程順序最佳化 |
+| | 貪婪模擬 | 基礎設施多套交替運送的設備調度 |
+| 視覺化 | Plotly | 世界地圖路線、時間餘裕長條圖、設備流向泳道圖 |
+| 網頁介面 | Streamlit | 分頁、切換按鈕、KPI 卡片、表格、CSV 下載 |
+| 資料來源 | Jolpica F1 API（requests） | 2026 賽程與賽道座標 |
+| 開發環境 | venv 虛擬環境 | 隔離專案套件 |
+| 版本控制 | Git、GitHub | 原始碼管理 |
+| 部署 | Streamlit Community Cloud | 推送到 GitHub 後自動部署 |
+
+套件版本見 `requirements.txt`（pandas ≥ 3.1、Plotly ≥ 7.2、Streamlit ≥ 1.68）。
 
 ## 專案結構
 
@@ -193,6 +209,28 @@ f1/
 │   └── optimize.py      # 賽程最佳化與對比
 └── app.py               # Streamlit 介面
 ```
+
+### 系統架構
+
+專案分成**資料 → 計算 → 呈現**三層：
+
+```
+Jolpica F1 API
+     │ fetch_data.py（只在更新賽程時手動執行）
+     ▼
+calendar_2026.csv ──► distance.py ──► transport.py ──► optimize.py
+                     （算距離）      （選運輸方式、     （重排賽程、
+                                     交替運送、KPI）    算對比）
+                                           │                │
+                                           └───────┬────────┘
+                                                   ▼
+                                          app.py（圖表、表格、分頁）
+                                                   ▼
+                                       Streamlit Community Cloud
+```
+
+- **參數集中**：所有數字假設都在 `config.py`，改一處即全專案生效。
+- **計算與介面分離**：`src/` 不依賴 Streamlit，每個模組都能單獨執行驗證；`app.py` 只負責呈現。
 
 ## 如何執行
 
